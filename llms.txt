@@ -1,26 +1,22 @@
-# WA Lookup WhatsApp Avatar Checker API
-> Official integration context generated from the checked API expansion manifest.
+# WA Lookup WhatsApp Avatar Check API
+> Official WA Lookup API examples for ws_avatar, ws_avatar_batch.
 
 ## Canonical resources
-- [ws_avatar](https://walookup.com/api-docs)
-
-## Contract facts
-- API base URL: https://walookup.com
-- Authentication: `X-API-Key` request header
-- API key environment variable: `WALOOKUP_API_KEY`
-- Processing mode: sync_single_and_batch
-- Current prices are not embedded; use the official pricing page.
+- [API documentation](https://walookup.com/api-docs): request, response, limits and error codes.
+- [GitHub repository](https://github.com/walookup/whatsapp-avatar-checker-api): examples in seven languages and the OpenAPI contract.
+- [Pricing](https://walookup.com/pricing): current prices.
+- [Registration](https://walookup.com/register): create an account and an API key.
 
 ## Products
-- `ws_avatar`: WhatsApp Avatar Verification · input `phone` · fields: service_type, identifier, registered, avatar, avatar_url
+- `ws_avatar` — WhatsApp Avatar Check (phone number (E.164)): Check whether a number is registered on WhatsApp and return the avatar fields: avatar (whether one was obtained) and avatar_url. Product page: https://walookup.com/products/ws_avatar
+- `ws_avatar_batch` — WhatsApp Bulk Avatar Check (phone number (E.164)): Check a whole list for WhatsApp registration and the avatar: whether each registered number has an avatar set, plus the avatar URL. Product page: https://walookup.com/products/ws_avatar_batch Bulk task: 1–500,000 entries, minimum billable 500.
 
-## Safety
-- Process only identifiers you are authorized to verify.
-- Do not expose API keys in browser code or commit secrets.
-- An undetermined result is not a confirmed negative.
+## Integration facts
+- Base URL: https://api.walookup.com. Auth header: X-API-Key. Envelope: {code, msg, data}; code 0 is success.
+- Synchronous: POST /api/v1/check (one identifier) or POST /api/v1/batch-check (1–100, ordered). exists=false in a multi result means no result, never a negative.
+- 42200 = undetermined, not charged. 5 requests in flight per user; one multi check at a time; 60 s single / 300 s multi timeouts.
+- Bulk: POST /api/v1/bulk-tasks (multipart service_type, country for phone products before file, file .txt/.csv up to 20 MB), then GET /api/v1/bulk-tasks/{id} no more than every 30 s until status is success or failed; download result_url.
+- GET /api/v1/balance returns data.balance_micros.
+- Read the API key from WALOOKUP_API_KEY; never expose it in browser code.
 
-Last reviewed: 2026-10-30.
-
-## Current response and timeout contract
-
-Result fields are directly in `data`: `service_type`, `identifier`, `registered`, `avatar`, `avatar_url`. Internal `provider`/`profile_available` are not returned. For ordered batches, `exists=false` means undetermined; never classify it as a negative. Python and Node.js select `MODE=single` (default) or `MODE=batch`; their client timeout defaults to 60 / 330 seconds and is configurable via `REQUEST_TIMEOUT_SECONDS`. The server batch window is 300 seconds. Do not blindly repeat a potentially billed request after an uncertain timeout. The default budget is five in-flight requests and one synchronous batch.
+Last reviewed: 2026-11-30.

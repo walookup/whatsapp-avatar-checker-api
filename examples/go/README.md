@@ -1,3 +1,11 @@
-# go example
+# Go example
 
-Run from this directory with the runtime for go. Server examples fail fast when `WALOOKUP_API_KEY` is absent. Browser JavaScript calls a same-origin proxy and never contains an API key.
+Go 1.21+, standard library only.
+
+```sh
+export WALOOKUP_API_KEY=YOUR_API_KEY
+MODE=single go run .
+```
+
+`MODE` is one of `single`, `batch`, `bulk`. Optional environment variables: SERVICE_TYPE, IDENTIFIER, IDENTIFIERS, FILE, COUNTRY, TASK_ID, API_BASE_URL.
+Keep the key on a trusted server and never commit it.

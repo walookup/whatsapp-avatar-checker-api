@@ -1,8 +1,7 @@
-
-# Local secrets and generated output
-.env
-.env.*
-!.env.example
-result.zip
-*.log
 .DS_Store
+.env
+*.log
+result*.csv
+node_modules/
+bin/
+obj/

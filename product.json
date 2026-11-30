@@ -1,17 +1,16 @@
 {
-  "name": "WhatsApp Avatar Checker API",
+  "name": "WhatsApp Avatar Check API",
   "brand": "WA Lookup",
   "repository": "walookup/whatsapp-avatar-checker-api",
-  "description": "Synchronous single and batch checks for WhatsApp Avatar.",
+  "description": "Check whether a number is registered on WhatsApp and return the avatar fields: avatar (whether one was obtained) and avatar_url.",
   "official_site": "https://walookup.com",
-  "landing_page": "https://walookup.com/products/ws_avatar",
   "canonical_docs": "https://walookup.com/api-docs",
-  "base_url": "https://walookup.com",
+  "base_url": "https://api.walookup.com",
   "auth": {
     "type": "api_key",
-    "header": "X-API-Key"
+    "header": "X-API-Key",
+    "env": "WALOOKUP_API_KEY"
   },
-  "mode": "sync-batch",
   "endpoints": {
     "single": {
       "method": "POST",
@@ -19,39 +18,55 @@
     },
     "batch": {
       "method": "POST",
-      "path": "/api/v1/batch-check",
-      "min_items": 1,
-      "max_items": 100
+      "path": "/api/v1/batch-check"
+    },
+    "bulk_submit": {
+      "method": "POST",
+      "path": "/api/v1/bulk-tasks"
+    },
+    "bulk_status": {
+      "method": "GET",
+      "path": "/api/v1/bulk-tasks/{id}"
     },
     "balance": {
       "method": "GET",
       "path": "/api/v1/balance"
     }
   },
-  "limits": {
-    "requests_in_flight": 5,
-    "concurrent_batches": 1,
-    "batch_timeout_seconds": 300
-  },
   "products": [
     {
-      "type": "ws_avatar",
-      "name": "WhatsApp Avatar Verification",
-      "inputKind": "phone",
-      "min_inputs": 1,
-      "max_inputs": 100,
-      "docs_url": "https://walookup.com/api-docs",
+      "code": "ws_avatar",
+      "name": "WhatsApp Avatar Check",
+      "mode": "sync",
+      "input": "phone",
+      "landing_page": "https://walookup.com/products/ws_avatar",
       "fields": [
-        "service_type",
-        "identifier",
         "registered",
         "avatar",
         "avatar_url"
       ]
+    },
+    {
+      "code": "ws_avatar_batch",
+      "name": "WhatsApp Bulk Avatar Check",
+      "mode": "bulk",
+      "input": "phone",
+      "landing_page": "https://walookup.com/products/ws_avatar_batch",
+      "fields": [
+        "identifier",
+        "registered",
+        "avatar",
+        "avatar_url"
+      ],
+      "bulk": {
+        "min_items": 1,
+        "max_items": 500000,
+        "min_billable": 500,
+        "country_required": true
+      }
     }
   ],
   "pricing_url": "https://walookup.com/pricing",
-  "maintainer": "WA Lookup",
   "license": "MIT",
-  "last_reviewed": "2026-10-30"
+  "last_reviewed": "2026-11-30"
 }
