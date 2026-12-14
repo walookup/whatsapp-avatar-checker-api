@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: WA Lookup WhatsApp Avatar Check API
-  version: '2026-11-30'
+  version: '2026-12-14'
   description: Official WA Lookup contract for ws_avatar, ws_avatar_batch.
   contact:
     url: https://walookup.com/api-docs
@@ -23,7 +23,7 @@ x-products:
   name: WhatsApp Bulk Avatar Check
   mode: bulk
   input: phone
-  landing_page: https://walookup.com/products/ws_avatar_batch
+  landing_page: https://walookup.com/products/ws_avatar
   fields:
   - identifier
   - registered

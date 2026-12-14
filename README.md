@@ -1,6 +1,6 @@
 # WhatsApp Avatar Check API | WA Lookup
 
-Check whether a number is registered on WhatsApp and return the avatar fields: avatar (whether one was obtained) and avatar_url. This is the official WA Lookup example repository for synchronous single and multi checks (up to 100 numbers per request) and asynchronous bulk file tasks, with runnable clients in seven languages.
+Check whether a number is registered on WhatsApp and get its profile photo. This is the official WA Lookup example repository for synchronous single and multi checks (up to 100 numbers per request) and asynchronous bulk file tasks, with runnable clients in seven languages.
 
 - **API documentation:** https://walookup.com/api-docs
 - **API base URL:** `https://api.walookup.com`
@@ -8,16 +8,18 @@ Check whether a number is registered on WhatsApp and return the avatar fields: a
 - **Get an API key:** https://walookup.com/register?utm_source=github&utm_medium=referral&utm_campaign=walookup_whatsapp-avatar-checker-api
 - **Pricing:** https://walookup.com/pricing
 
+Read `avatar` for photo availability and `avatar_url` for the link. A URL can be empty even if `avatar` is true. Display an image only when the URL is usable.
+
 ## Products in this repository
 
 | Product | Code | How it runs | Input | Product page |
 |---|---|---|---|---|
 | WhatsApp Avatar Check | `ws_avatar` | Synchronous (single or multi) | phone number (E.164) | https://walookup.com/products/ws_avatar |
-| WhatsApp Bulk Avatar Check | `ws_avatar_batch` | Bulk file task | phone number (E.164) | https://walookup.com/products/ws_avatar_batch |
+| WhatsApp Bulk Avatar Check | `ws_avatar_batch` | Bulk file task | phone number (E.164) | https://walookup.com/products/ws_avatar |
 
 ## WhatsApp Avatar Check (`ws_avatar`)
 
-Check whether a number is registered on WhatsApp and return the avatar fields: avatar (whether one was obtained) and avatar_url.
+Check whether a number is registered on WhatsApp and get its profile photo.
 
 ### Single check — `POST /api/v1/check`
 
@@ -25,7 +27,7 @@ Check whether a number is registered on WhatsApp and return the avatar fields: a
 curl -X POST "https://api.walookup.com/api/v1/check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{ "service_type": "ws_avatar", "identifier": "+12025550101" }'
+  -d '{ "service_type": "ws_avatar", "identifier": "+12135550164" }'
 ```
 
 **Registered**
@@ -36,10 +38,10 @@ curl -X POST "https://api.walookup.com/api/v1/check" \
   "msg": "ok",
   "data": {
     "service_type": "ws_avatar",
-    "identifier": "+12025550101",
+    "identifier": "+12135550164",
     "registered": true,
     "avatar": true,
-    "avatar_url": "<image url>"
+    "avatar_url": "https://cdn.example.com/avatar.jpg"
   }
 }
 ```
@@ -52,7 +54,7 @@ curl -X POST "https://api.walookup.com/api/v1/check" \
   "msg": "ok",
   "data": {
     "service_type": "ws_avatar",
-    "identifier": "+12025550102",
+    "identifier": "+12135550101",
     "registered": false,
     "avatar": false,
     "avatar_url": ""
@@ -74,7 +76,7 @@ Send 1–100 numbers with one `service_type`. Results keep the input order and e
 curl -X POST "https://api.walookup.com/api/v1/batch-check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{ "service_type": "ws_avatar", "identifiers": ["+12025550101", "+12025550102", "12345"] }'
+  -d '{ "service_type": "ws_avatar", "identifiers": ["+12135550164", "+12135550101", "12345"] }'
 ```
 
 ```json
@@ -88,14 +90,14 @@ curl -X POST "https://api.walookup.com/api/v1/batch-check" \
     "failed": 1,
     "results": [
       {
-        "identifier": "+12025550101",
+        "identifier": "+12135550164",
         "exists": true,
         "registered": true,
         "avatar": true,
-        "avatar_url": "<image url>"
+        "avatar_url": "https://cdn.example.com/avatar.jpg"
       },
       {
-        "identifier": "+12025550102",
+        "identifier": "+12135550101",
         "exists": true,
         "registered": false,
         "avatar": false,
@@ -200,10 +202,10 @@ curl "https://api.walookup.com/api/v1/bulk-tasks/TASK_ID" \
 
 | Column | Example | Description |
 |---|---|---|
-| `identifier` | 12345678900 | The submitted number as plain digits with the country code, no plus sign or spaces (e.g. 12345678900). |
+| `identifier` | 12135550164 | The submitted number as plain digits with the country code, no plus sign or spaces (e.g. 12135550164). |
 | `registered` | true | Whether the number is registered on WhatsApp: true or false. When it is not true, every other column in that row is left empty. |
 | `avatar` | true | Whether the account has an avatar set: true or false. avatar_url can still be empty when the image is not available. |
-| `avatar_url` | https://pps.whatsapp.net/v/example.jpg | The avatar URL; empty when no URL is available. |
+| `avatar_url` | https://cdn.example.com/avatar.jpg | The avatar URL; empty when no URL is available. |
 
 ## Limits, timeouts and errors
 
@@ -272,4 +274,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by WA Lookup.*
+*Last reviewed: 2026-12-14 · Maintained by WA Lookup.*
